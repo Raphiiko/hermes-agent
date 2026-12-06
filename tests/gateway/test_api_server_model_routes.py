@@ -3,7 +3,7 @@
 from copy import deepcopy
 
 import pytest
-import toolsets
+from tools import toolsets
 
 from gateway.config import PlatformConfig
 from gateway.platforms.api_server import APIServerAdapter
@@ -38,7 +38,7 @@ def runtime(monkeypatch):
     monkeypatch.setattr(APIServerAdapter, "_ensure_session_db", lambda self: None)
     monkeypatch.setattr(APIServerAdapter, "_session_model_override_for", lambda *args: None)
     monkeypatch.setitem(toolsets.TOOLSETS, "test_plugin", {"tools": ["test_plugin_tool"], "includes": []})
-    monkeypatch.setattr("hermes_cli.tools_config._gateway_plugin_toolsets", lambda: ([("test_plugin", "Test plugin", "")], set()))
+    monkeypatch.setattr("tools.toolsets._gateway_plugin_toolsets", lambda: ([("test_plugin", "Test plugin", "")], set()))
     return captured, config
 
 

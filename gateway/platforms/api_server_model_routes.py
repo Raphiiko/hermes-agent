@@ -50,8 +50,7 @@ def parse_model_routes(raw: Any) -> dict[str, dict[str, Any]]:
 
 def route_toolsets(config: dict[str, Any], names: Any) -> list[str]:
     """Resolve a strict allow-list without inheriting auto-enabled toolsets or composites."""
-    from hermes_cli.tools_config import _get_platform_tools, enabled_mcp_server_names
-    from toolsets import get_toolset
+    from tools.toolsets import _get_platform_tools, enabled_mcp_server_names, get_toolset
 
     if not isinstance(names, list) or not all(isinstance(name, str) and name.strip() for name in names):
         return []
